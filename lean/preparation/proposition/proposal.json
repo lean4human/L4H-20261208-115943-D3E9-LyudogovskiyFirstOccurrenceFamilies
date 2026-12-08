@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, the vertices of the partition graph $G_n$ are all integer partitions of $n$.",
+      "id": "partition-transfer-graph",
+      "lean_fragment": "p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + LyudogovskiyFirstOccurrence.part b + s ∧\n    q.parts = LyudogovskiyFirstOccurrence.part a + {b + 1} + s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_r(n)=\\{\\lambda\\vdash n:\\dim_{\\mathrm{loc}}(\\lambda)=r\\}",
+      "id": "local-dimension-and-exact-layer",
+      "lean_fragment": "Finset.univ.filter (fun p => LyudogovskiyFirstOccurrence.localDimension p = r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau(r)=\\min\\{n\\ge 1:L_r(n)\\ne\\varnothing\\}",
+      "id": "least-positive-size",
+      "lean_fragment": "sInf {n : ℕ | 0 < n ∧ (LyudogovskiyFirstOccurrence.layer r n).Nonempty}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that the first-occurrence layer $L_r(\\tau(r))$ consists exactly of the partitions obtained from $\\delta_r$ by adding one cell at an addable corner?",
+      "id": "all-first-occurrence-partitions",
+      "lean_fragment": "∀ r : ℕ, 2 ≤ r →\n    LyudogovskiyFirstOccurrence.layer r (LyudogovskiyFirstOccurrence.threshold r) =\n      LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.threshold r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact-layer threshold formula $\\tau(r)=T_r+1$ from the companion Conjecture 5.1 gives the equivalent family at size $T_r+1$.",
+      "id": "triangular-size-family",
+      "lean_fragment": "LyudogovskiyFirstOccurrence.layer r (LyudogovskiyFirstOccurrence.triangular r + 1) =\n      LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.triangular r + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The staircase has $r+1$ addable corners, so the asserted family contains exactly $r+1$ distinct partitions.",
+      "id": "distinct-family-count",
+      "lean_fragment": "(LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.threshold r)).card = r + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce9a1a7ea60c10f4e240cf44352cedb5f318c172",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the whole first-occurrence layer with the one-cell extensions of a staircase for each r≥2, gives its explicit size parameter and records the number of distinct partitions.",
+      "credit": "Fedor B. Lyudogovskiy posed the conjecture in arXiv:2603.23228v1 on 24 March 2026. Section 5.3 presents computations for 2≤r≤7. The fixed TrureTuring statement first_occurrence_result proves the full family and count.",
+      "motivation": "The question asks which partitions appear when the exact local simplex dimension first reaches a given value as the total size grows.",
+      "statement": "For every integer $r\\ge 2$, let $\\delta_r=(r,r-1,\\dots,2,1)$ be the staircase partition of size $T_r=r(r+1)/2$. Is it true that the first-occurrence layer $L_r(\\tau(r))$ consists exactly of the partitions obtained from $\\delta_r$ by adding one cell at an addable corner?\n\nThe exact-layer threshold formula $\\tau(r)=T_r+1$ from the companion Conjecture 5.1 gives the equivalent family at size $T_r+1$. The staircase has $r+1$ addable corners, so the asserted family contains exactly $r+1$ distinct partitions. The frozen proposition records the full set equalities at both sizes and this cardinality.",
+      "title": "Lyudogovskiy’s Conjecture 5.2 and Problem 6.2 on first-occurrence families of simplex layers"
+    },
+    "zh": {
+      "contribution": "对每个 r≥2，目标将完整的首现层刻画为阶梯分拆的单格扩张，同时写出首现总大小处的集合等式和不同分拆的个数。",
+      "credit": "Fedor B. Lyudogovskiy 于 2026 年 3 月 24 日在 arXiv:2603.23228v1 提出猜想。第 5.3 节报告了 2≤r≤7 的计算。固定版本的 TrureTuring 声明 first_occurrence_result 证明了完整的族等式和基数。",
+      "motivation": "随分拆总大小增长，某个精确局部单纯形维数第一次出现时，原题要求刻画这一层的所有分拆。",
+      "statement": "对每个整数 $r\\ge 2$，设 $\\delta_r=(r,r-1,\\dots,2,1)$ 是大小为 $T_r=r(r+1)/2$ 的阶梯分拆。首现层 $L_r(\\tau(r))$ 是否恰由在 $\\delta_r$ 的某个可添加角处添加一个格子而得到的所有分拆组成？\n\n同篇猜想 5.1 的精确层阈值公式 $\\tau(r)=T_r+1$ 给出大小 $T_r+1$ 时的等价分拆族。阶梯有 $r+1$ 个可添加角，因此所断言的族恰含 $r+1$ 个不同分拆。冻结命题记录两种大小处的完整集合等式及此基数。",
+      "title": "Lyudogovskiy 猜想 5.2 与问题 6.2：单纯形层的首现族"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115943-D3E9-LyudogovskiyFirstOccurrenceFamilies",
+  "review_scope": {
+    "boundary_cases": "r=2 is included. The least size ranges over n>0. The transfer permits a new row, deletion of a zero remainder, and repeated positive part sizes.",
+    "correspondence": {
+      "conclusion": "The literal first layer equals the entire extension family, with the same equality at T_r+1 and r+1 distinct family members.",
+      "correspondence": "Finset equality gives both inclusions. The triangular parameter follows from the proven threshold identity, and the corner coordinates explain the cardinality.",
+      "definitions": "Partitions are finite multisets of positive parts. The graph performs actual unit transfers. Local dimension is maximum clique cardinality through a vertex minus one. The first occurrence uses the minimum over positive sizes with exact layer nonempty.",
+      "hypotheses": "r ranges over all natural numbers at least two. A one-cell extension must be a valid Young diagram extending the whole staircase.",
+      "reviewer": "site-review-Mix6zF1thNKTEulH8xEsJ0aiPOnm-7OC7O4v2nFHHHA",
+      "scope": "This is the complete first-occurrence family question. Threshold values for all dimensions and the maximum at all sizes, boundary thresholds, edge dimension jumps and all-size extremizers are separate questions.",
+      "source_statement": "arXiv:2603.23228v1 §5.3 Conjecture 5.2 (p. 9) and §6 Problem 6.2 (p. 12). Definitions 2.1, 2.2 and 2.4 appear on p. 3."
+    },
+    "dependencies": "Mathlib v4.35.0-compatible partition and clique definitions. The pinned TrureTuring theorem establishes both directions at the explicit size and transports them to the actual threshold.",
+    "domains": "Natural dimension and size indices, Mathlib Nat.Partition n, finite cliques, and finite Young diagrams.",
+    "nonvacuity": "The pinned threshold theorem establishes positive leastness and attainment. At the first size the staircase extensions form a family of r+1 distinct partitions.",
+    "preparer": "site-publication-ce9a1a7ea60c10f4e240cf44352cedb5f318c172",
+    "reviewer": "site-review-Mix6zF1thNKTEulH8xEsJ0aiPOnm-7OC7O4v2nFHHHA",
+    "source_sha256": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51",
+    "target_digest": "7b578bcbf2fd45abca62223beb65ec56ecc0acfa1b1e491886eafb6351da07ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fedor B. Lyudogovskiy"
+    ],
+    "locator": "§5.3, Conjecture 5.2, p. 9; §6, Problem 6.2 (First-occurrence families), p. 12; Definitions 2.1, 2.2 and 2.4, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Lyudogovskiy defines the graph and exact layers in §2 and proves the local capacity formula in Proposition 3.4. In §5.3 he reports the first-occurrence family and its r+1 cardinality for 2 ≤ r ≤ 7 from exhaustive computation for n ≤ 30, then poses Conjecture 5.2 and repeats it as Problem 6.2. The full conjecture is open in this version. TrureTuring's pinned first_occurrence_result proves the complete family equality and count, using the companion threshold theorem. The source note attributes the classical star/top structure to the earlier clique-complex work.",
+    "revision": "ce9a1a7ea60c10f4e240cf44352cedb5f318c172",
+    "sha256": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51"
+  },
+  "source_digest": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51",
+  "sources": {
+    "README.md": {
+      "sha256": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Tactic\n\n/-- A zero row is omitted, and a positive row contributes one occurrence. -/\ndef LyudogovskiyFirstOccurrence.part (k : ℕ) : Multiset ℕ :=\n  if k = 0 then 0 else {k}\n\n/-- A transfer between two distinct part occurrences, allowing a virtual zero recipient. -/\ndef LyudogovskiyFirstOccurrence.unitTransfer {n : ℕ} (p q : Nat.Partition n) : Prop :=\n  p ≠ q ∧ ∃ (s : Multiset ℕ) (a b : ℕ),\n    p.parts = {a + 1} + LyudogovskiyFirstOccurrence.part b + s ∧\n    q.parts = LyudogovskiyFirstOccurrence.part a + {b + 1} + s\n\n/-- The partition graph on all integer partitions of n. -/\ndef LyudogovskiyFirstOccurrence.graph (n : ℕ) : SimpleGraph (Nat.Partition n) where\n  Adj := LyudogovskiyFirstOccurrence.unitTransfer\n  symm := by\n    constructor\n    intro p q h\n    obtain ⟨hne, s, a, b, hp, hq⟩ := h\n    refine ⟨hne.symm, s, b, a, ?_, ?_⟩\n    · simpa [add_comm, add_left_comm, add_assoc] using hq\n    · simpa [add_comm, add_left_comm, add_assoc] using hp\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- All finite cliques. -/\nnoncomputable def LyudogovskiyFirstOccurrence.cliques (n : ℕ) :\n    Finset (Finset (Nat.Partition n)) := by\n  classical\n  exact Finset.univ.powerset.filter\n    (fun s => (LyudogovskiyFirstOccurrence.graph n).IsClique (s : Set (Nat.Partition n)))\n\n/-- Largest dimension of a clique containing p (cardinality minus one). -/\nnoncomputable def LyudogovskiyFirstOccurrence.localDimension {n : ℕ}\n    (p : Nat.Partition n) : ℕ :=\n  ((LyudogovskiyFirstOccurrence.cliques n).filter (p ∈ ·)).sup (fun s => s.card - 1)\n\n/-- The exact local-dimension layer. -/\nnoncomputable def LyudogovskiyFirstOccurrence.layer (r n : ℕ) :\n    Finset (Nat.Partition n) :=\n  Finset.univ.filter (fun p => LyudogovskiyFirstOccurrence.localDimension p = r)\n\n/-- The least positive n with a nonempty exact layer (Nat.sInf is zero for an empty set). -/\nnoncomputable def LyudogovskiyFirstOccurrence.threshold (r : ℕ) : ℕ :=\n  sInf {n : ℕ | 0 < n ∧ (LyudogovskiyFirstOccurrence.layer r n).Nonempty}\n\ndef LyudogovskiyFirstOccurrence.triangular (r : ℕ) : ℕ := r * (r + 1) / 2\n\n/-- The staircase (r,r-1,...,1) as a finite Young diagram, in zero-based coordinates. -/\ndef LyudogovskiyFirstOccurrence.staircase (r : ℕ) : YoungDiagram where\n  cells := ((Finset.range r).product (Finset.range r)).filter (fun c => c.1 + c.2 < r)\n  isLowerSet := by\n    rintro ⟨i,j⟩ ⟨a,b⟩ hxy hy\n    have hy' := Finset.mem_filter.mp hy\n    have hij := Finset.mem_product.mp hy'.1\n    apply Finset.mem_filter.mpr\n    refine ⟨Finset.mem_product.mpr ⟨?_, ?_⟩, ?_⟩\n    · exact Finset.mem_range.mpr (lt_of_le_of_lt hxy.1 (Finset.mem_range.mp hij.1))\n    · exact Finset.mem_range.mpr (lt_of_le_of_lt hxy.2 (Finset.mem_range.mp hij.2))\n    · exact lt_of_le_of_lt (Nat.add_le_add hxy.1 hxy.2) hy'.2\n\n/-- All genuine one-cell Young extensions of the staircase among partitions of n. -/\nnoncomputable def LyudogovskiyFirstOccurrence.firstFamily (r n : ℕ) :\n    Finset (Nat.Partition n) :=\n  Finset.univ.filter (fun p =>\n    (LyudogovskiyFirstOccurrence.staircase r).cells ⊆ (YoungDiagram.ofPartition p).cells ∧\n    ((YoungDiagram.ofPartition p).cells \\ (LyudogovskiyFirstOccurrence.staircase r).cells).card = 1)\n\n/-- Lyudogovskiy, arXiv:2603.23228v1, Conjecture 5.2 and Problem 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    LyudogovskiyFirstOccurrence.layer r (LyudogovskiyFirstOccurrence.threshold r) =\n      LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.threshold r) ∧\n    LyudogovskiyFirstOccurrence.layer r (LyudogovskiyFirstOccurrence.triangular r + 1) =\n      LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.triangular r + 1) ∧\n    (LyudogovskiyFirstOccurrence.firstFamily r (LyudogovskiyFirstOccurrence.threshold r)).card = r + 1\n",
+    "state": "preparing",
+    "target_digest": "7b578bcbf2fd45abca62223beb65ec56ecc0acfa1b1e491886eafb6351da07ef"
+  },
+  "target_id": "proposition"
+}
