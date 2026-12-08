@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "b=0 creates a singleton row, a=0 deletes an exhausted row, and choosing two equal positive sizes requires two occurrences.",
+      "clause": "partition-transfer-graph",
+      "conclusion": "The source unit transfer and the multiset equations determine the same undirected adjacency.",
+      "definitions": "The multiset carrier preserves equal-sized part occurrences. A transfer decrements the occurrence a+1 and increments the separate recipient b. The unchanged residual multiset is s. The definition part omits precisely the zero entries.",
+      "dependencies": "Mathlib Nat.Partition and SimpleGraph. Exchanging a and b reverses the transfer.",
+      "hypotheses": "The source uses positive n and distinct vertices. The Lean graph exists for any n, with positive n used by the first-occurrence minimum.",
+      "nonvacuity": "The transfer from (2) to (1,1) uses a virtual zero recipient and gives an edge.",
+      "quantifiers": "At each size n, adjacency is tested for any two partitions of n, with existential witnesses for the two selected slots and the unmodified parts.",
+      "scope_and_credit": "arXiv:2603.23228v1 §2. Its cited arXiv:2603.18696v1 §2 explicitly includes a recipient row of length zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton clique has dimension zero. Any clique remaining after the containment filter is nonempty.",
+      "clause": "local-dimension-and-exact-layer",
+      "conclusion": "The Lean finite layer contains precisely the vertices with local simplex dimension r.",
+      "definitions": "The powerset lists all possible clique vertex sets. Filtering by clique and then containment of p computes the set of candidates. The finite supremum of cardinality minus one gives the dimension.",
+      "dependencies": "The graph carrier is finite; the finite supremum therefore attains the maximum on cliques containing p.",
+      "hypotheses": "The clique condition uses the unit-transfer graph and includes p; the layer requires dimension exactly r.",
+      "nonvacuity": "The singleton {p} supplies a clique for every vertex.",
+      "quantifiers": "For each n and partition p, local dimension ranges over every clique containing p.",
+      "scope_and_credit": "arXiv:2603.23228v1 Definitions 2.1 and 2.2. The paper separately defines a dimension superlevel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source considers positive sizes. The Lean empty-set default is zero; the full target forces a nonempty extension family at the threshold, and the pinned threshold theorem also proves leastness and existence.",
+      "clause": "least-positive-size",
+      "conclusion": "The first equality uses the actual first occurrence of the layer.",
+      "definitions": "Nat.sInf of the positive sizes with nonempty exact layer is their least element when the set is nonempty.",
+      "dependencies": "arXiv:2603.23228v1 Definition 2.4 and the pinned threshold_result for its exact-layer branch.",
+      "hypotheses": "The minimum uses the exact layer and excludes n=0.",
+      "nonvacuity": "The pinned threshold theorem supplies a partition in the layer at r(r+1)/2+1 for every r.",
+      "quantifiers": "The minimum ranges over every positive natural size.",
+      "scope_and_credit": "The original first-occurrence question uses τ(r). The threshold formula and the global maximum at arbitrary size are asked in Conjecture 5.1 and Problem 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=2 is included. A cell extending the first row or creating the last row is included by the Young diagram condition.",
+      "clause": "all-first-occurrence-partitions",
+      "conclusion": "All members of the first layer are one-cell staircase extensions, and every such extension belongs to the layer.",
+      "definitions": "The coordinate condition i+j<r gives row lengths r,r-1,…,1. A Young diagram containing these cells with one extra cell is exactly a valid addition at one addable corner.",
+      "dependencies": "YoungDiagram.ofPartition and exact-layer definitions. The staircase lower ideal uses zero-based row and column coordinates.",
+      "hypotheses": "The dimension bound is r≥2. The family and the layer use the same size index.",
+      "nonvacuity": "The source lists (3,1), (2,2), (2,1,1) for r=2. The third target conjunct guarantees a nonempty family at the threshold for every r≥2.",
+      "quantifiers": "Every natural r with 2 ≤ r, exactly the integers allowed by the source. Equality includes both directions for every partition of the threshold size.",
+      "scope_and_credit": "Fedor B. Lyudogovskiy, arXiv:2603.23228v1, Conjecture 5.2 and Problem 6.2. arXiv:2603.29988v1 Problem 8.2 restates the identification question and gives the low-dimensional values in Theorem 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest covered size is T_2+1=4.",
+      "clause": "triangular-size-family",
+      "conclusion": "The equality classifies every vertex of the exact layer at T_r+1.",
+      "definitions": "T_r is the number of staircase cells, r(r+1)/2. Adding one cell gives size T_r+1.",
+      "dependencies": "LyudogovskiySimplex.threshold_result and first_occurrence_result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The pinned threshold theorem identifies this size with the first positive exact-layer size. The theorem establishes that identity separately.",
+      "nonvacuity": "Adding a cell to the first row gives a partition of this size for each r.",
+      "quantifiers": "For each r≥2, the same set equality is stated at the explicit size.",
+      "scope_and_credit": "Conjecture 5.1 gives the companion threshold formula. The source gives examples at the corresponding sizes, and the TrureTuring theorem proves the general equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count includes the new bottom row and the extension of the top row.",
+      "clause": "distinct-family-count",
+      "conclusion": "The extension family has exactly r+1 members, and the first equality transfers this cardinality to the layer.",
+      "definitions": "The addable cells are (i,r-i) for 0≤i≤r in zero-based coordinates. Distinct added cells give distinct Young diagrams and partitions.",
+      "dependencies": "The pinned module proves injectivity of the corner construction and computes the image cardinality.",
+      "hypotheses": "The staircase and one added cell have the threshold size by the pinned threshold identity.",
+      "nonvacuity": "r+1 is positive, including the r=2 case from the source.",
+      "quantifiers": "For each r≥2, cardinality is for the entire family at the first occurrence.",
+      "scope_and_credit": "The source records the count empirically for 2≤r≤7 in §5.3. The later v1 paper states the staircase count for every r in §4.3. The fixed proof supplies the full layer identification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7cf4abe0d6edf87172f473c3f0b421155af23a11614a33f5d656d92fc29b2865",
+  "repository": "lean4human/L4H-20261208-115943-D3E9-LyudogovskiyFirstOccurrenceFamilies",
+  "reviewer_operation": "site-review-Mix6zF1thNKTEulH8xEsJ0aiPOnm-7OC7O4v2nFHHHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both frozen language versions reproduce the question posed by Fedor B. Lyudogovskiy in v1. The target uses the exact dimension layer of the same unit-transfer graph and tests its first positive occurrence. Its first conjunct gives the full identity asked for in Conjecture 5.2 and Problem 6.2. The second uses the independently proved companion threshold formula, and the third records the cardinality obtained by adding exactly one of the r+1 distinct addable cells. The primary source gives scoped computations and poses the general question. The full proof is credited separately to the pinned TrureTuring declaration.",
+  "source_digest": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "此题分类精确局部单纯形维数层首次出现时的全体顶点。肯定答案将每个维数首现层的全体顶点刻画为阶梯的单格扩张，并解释首现族的精确基数 $r+1$。"
         }
       },
+      "review": {
+        "boundary_cases": "r=2 is included. The least size ranges over n>0. The transfer permits a new row, deletion of a zero remainder, and repeated positive part sizes.",
+        "correspondence": {
+          "conclusion": "The literal first layer equals the entire extension family, with the same equality at T_r+1 and r+1 distinct family members.",
+          "correspondence": "Finset equality gives both inclusions. The triangular parameter follows from the proven threshold identity, and the corner coordinates explain the cardinality.",
+          "definitions": "Partitions are finite multisets of positive parts. The graph performs actual unit transfers. Local dimension is maximum clique cardinality through a vertex minus one. The first occurrence uses the minimum over positive sizes with exact layer nonempty.",
+          "hypotheses": "r ranges over all natural numbers at least two. A one-cell extension must be a valid Young diagram extending the whole staircase.",
+          "reviewer": "site-review-Mix6zF1thNKTEulH8xEsJ0aiPOnm-7OC7O4v2nFHHHA",
+          "scope": "This is the complete first-occurrence family question. Threshold values for all dimensions and the maximum at all sizes, boundary thresholds, edge dimension jumps and all-size extremizers are separate questions.",
+          "source_statement": "arXiv:2603.23228v1 §5.3 Conjecture 5.2 (p. 9) and §6 Problem 6.2 (p. 12). Definitions 2.1, 2.2 and 2.4 appear on p. 3."
+        },
+        "dependencies": "Mathlib v4.35.0-compatible partition and clique definitions. The pinned TrureTuring theorem establishes both directions at the explicit size and transports them to the actual threshold.",
+        "domains": "Natural dimension and size indices, Mathlib Nat.Partition n, finite cliques, and finite Young diagrams.",
+        "evidence": {
+          "audit_sha256": "0bf3a2d9401c9011cafd5c0ad7180b5577f2d04507ed7bb28bd8936fbd5b0b0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7cf4abe0d6edf87172f473c3f0b421155af23a11614a33f5d656d92fc29b2865"
+        },
+        "nonvacuity": "The pinned threshold theorem establishes positive leastness and attainment. At the first size the staircase extensions form a family of r+1 distinct partitions.",
+        "preparer": "site-publication-ce9a1a7ea60c10f4e240cf44352cedb5f318c172",
+        "reviewer": "site-review-Mix6zF1thNKTEulH8xEsJ0aiPOnm-7OC7O4v2nFHHHA",
+        "source_sha256": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51",
+        "target_digest": "7b578bcbf2fd45abca62223beb65ec56ecc0acfa1b1e491886eafb6351da07ef"
+      },
       "source": {
         "authors": [
           "Fedor B. Lyudogovskiy"
@@ -34,7 +58,7 @@
         "revision": "ce9a1a7ea60c10f4e240cf44352cedb5f318c172",
         "sha256": "2f994195c4faca580a151e1c005b6725bfee76916ebb1e7a5d829c4a67f04c51"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b578bcbf2fd45abca62223beb65ec56ecc0acfa1b1e491886eafb6351da07ef"
     }
   }
